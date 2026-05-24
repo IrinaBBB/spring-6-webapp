@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Books</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            padding: 40px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: white;
+            padding: 16px;
+            text-align: left;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .authors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .author-tag {
+            background: #e2e8f0;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .empty {
+            padding: 30px;
+            text-align: center;
+            color: gray;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📚 Book Library</h1>
+
+    <div class="card">
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>ISBN</th>
+                <th>Publisher</th>
+                <th>Authors</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="book : ${books}">
+
+                <td th:text="${book.title}">
+                    Book title
+                </td>
+
+                <td th:text="${book.isbn}">
+                    ISBN
+                </td>
+
+                <td th:text="${book.publisher?.publisherName}">
+                    Publisher
+                </td>
+
+                <td>
+
+                    <div class="authors">
+
+                        <span
+                                class="author-tag"
+                                th:each="author : ${book.authors}"
+                                th:text="${author.firstName + ' ' + author.lastName}">
+                            Author
+                        </span>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(books)}">
+                <td colspan="4" class="empty">
+                    No books found
+                </td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
